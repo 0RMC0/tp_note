@@ -1,0 +1,182 @@
+.admin-header {
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+}
+
+.admin-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #f8fafc;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.filter-input {
+    max-width: 260px;
+}
+
+.table-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-icon {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.admin-form-container {
+    max-width: 680px;
+    margin: 34px auto;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(15, 23, 42, 0.82));
+    padding: 34px;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(14px);
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.badge-info {
+    background: rgba(34, 211, 238, 0.12);
+    color: #67e8f9;
+}
+
+.mission-row {
+    background: rgba(15, 23, 42, 0.88);
+    border-bottom: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 18px;
+}
+
+.mission-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 28px rgba(2, 6, 23, 0.26);
+}
+
+.vehicle-info,
+.itinerary-info,
+.passenger-grid {
+    padding: 16px;
+}
+
+.vehicle-name {
+    color: #67e8f9;
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.vehicle-meta,
+.stats-info,
+.p-loc {
+    color: #94a3b8;
+}
+
+.time-box {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #fff;
+    min-width: 138px;
+}
+
+.time-start {
+    background: linear-gradient(135deg, #8b5cf6, #2563eb);
+}
+
+.time-end {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+}
+
+.stats-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.passenger-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.passenger-card {
+    background: linear-gradient(180deg, rgba(30,41,59,0.96), rgba(15,23,42,0.94));
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    padding: 14px 16px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 220px;
+    box-shadow: 0 10px 18px rgba(2, 6, 23, 0.22);
+}
+
+.passenger-main {
+    display: flex;
+    flex-direction: column;
+}
+
+.p-name {
+    font-weight: 800;
+    color: #f8fafc;
+    font-size: 0.95rem;
+}
+
+.p-count {
+    background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    white-space: nowrap;
+}

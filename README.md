@@ -46,7 +46,7 @@ http://localhost:8080
 2. si aucune note n'existe, retourner `0.0` ;
 3. récupérer le paramètre associé à la matière ;
 4. si aucun paramètre n'existe, retourner la moyenne ;
-5. calculer l'écart entre la plus grande et la plus petite note ;
+5. calculer la somme des différences entre toutes les notes ;
 6. comparer cet écart au seuil selon l'opérateur ;
 7. appliquer la résolution définie :
    - **plus petit** → retourne la note minimale ;

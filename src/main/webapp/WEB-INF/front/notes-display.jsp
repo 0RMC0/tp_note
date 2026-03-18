@@ -12,7 +12,7 @@
     <jsp:include page="../layout/navbar.jsp" />
     
     <div class="container">
-        <h1>${titre}</h1>
+        <h1>ETU003626 - ${titre}</h1>
         <p style="color: var(--text-secondary); margin-bottom: 20px;"></p>
         
         <div class="card">

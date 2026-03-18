@@ -1,7 +1,6 @@
 package note.service;
 
 import note.dao.NoteDAO;
-import note.dao.ParametreDAO;
 import note.model.Candidat;
 import note.model.Matiere;
 import note.model.Note;
@@ -21,7 +20,7 @@ public class NoteService {
     private NoteDAO noteDAO;
 
     @Autowired
-    private ParametreDAO parametreDAO;
+    private ParametreService parametreService;
 
     private double trouverMaximum(List<Double> valeurs) {
         return Collections.max(valeurs);
@@ -31,8 +30,17 @@ public class NoteService {
         return Collections.min(valeurs);
     }
 
-    private double calculerDifference(double maximum, double minimum) {
-        return maximum - minimum;
+    private double calculerSommeDifferences(List<Double> valeurs) {
+        double somme = 0.0;
+
+        for (int i = 0; i < valeurs.size(); i++) {
+            for (int j = i + 1; j < valeurs.size(); j++) {
+                // somme += valeurs.get(i) - valeurs.get(j);
+                somme += Math.abs(valeurs.get(i) - valeurs.get(j));
+            }
+        }
+
+        return somme;
     }
 
     private Double calculMoyenne(List<Double> valeurs) {
@@ -43,7 +51,7 @@ public class NoteService {
     }
 
     private List<Double> recupererValeursNotes(Candidat candidat, Matiere matiere) {
-        return noteDAO.findByCandidatAndMatiere(candidat, matiere)
+        return noteDAO.findByCandidatAndMatiereOrderByCorrecteurIdAsc(candidat, matiere)
                 .stream()
                 .map(Note::getNote)
                 .collect(Collectors.toList());
@@ -55,18 +63,19 @@ public class NoteService {
             return 0.0;
         }
 
-        Optional<Parametre> parametre = parametreDAO.findByMatiere(matiere);
+        double difference = calculerSommeDifferences(valeurs);
+
+        Optional<Parametre> parametre = parametreService.getParametre(difference, matiere);
         if (parametre.isEmpty()) {
             return calculMoyenne(valeurs);
         }
 
-        return determinerNoteFinale(valeurs, parametre.get());
+        return determinerNoteFinale(valeurs, parametre.get(), difference);
     }
 
-    private Double determinerNoteFinale(List<Double> valeurs, Parametre parametre) {
+    private Double determinerNoteFinale(List<Double> valeurs, Parametre parametre, double difference) {
         double maximum = trouverMaximum(valeurs);
         double minimum = trouverMinimum(valeurs);
-        double difference = calculerDifference(maximum, minimum);
 
         if (!conditionRespectee(parametre, difference)) {
             return calculMoyenne(valeurs);

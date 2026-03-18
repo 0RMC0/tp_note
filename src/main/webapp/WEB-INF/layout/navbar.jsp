@@ -4,8 +4,8 @@
         <a href="${pageContext.request.contextPath}/" class="navbar-brand">
             <span class="brand-mark"><i class="fas fa-layer-group"></i></span>
             <span class="brand-copy">
-                <strong>NoteLab</strong>
-                <small>Console académique</small>
+                <strong>ETU003626</strong>
+                <small>tp note</small>
             </span>
         </a>
 
